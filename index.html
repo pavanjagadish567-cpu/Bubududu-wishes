@@ -9,8 +9,8 @@ body{margin:0;background:#161232;color:#fff;text-align:center;font-family:sans-s
 .wrap{position:relative;z-index:2}
 h1{color:#ffd700;margin-top:24px;font-size:28px;text-shadow:0 2px 8px #000}
 .env{font-size:80px}
-#string{width:5px;height:110px;background:#ff8fab;margin:4px auto 0;border-radius:5px}
-#handle{width:72px;height:72px;border-radius:50%;background:#ff5d8f;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto;touch-action:none}
+#string{width:14px;height:110px;background:#ff8fab;margin:4px auto 0;border-radius:7px;touch-action:none}
+#handle{width:84px;height:84px;border-radius:50%;background:#ff5d8f;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto;touch-action:none}
 .hint{color:#fff;text-shadow:0 2px 8px #000}
 #openBtn{background:#ffd700;border:0;border-radius:20px;padding:12px 20px;font-size:17px}
 #letter{display:none;max-width:88%;margin:16px auto;background:#fff8ec;color:#4a2c2a;border-radius:18px;padding:20px 16px;text-align:left}
@@ -36,7 +36,7 @@ h1{color:#ffd700;margin-top:24px;font-size:28px;text-shadow:0 2px 8px #000}
 <div class="env">💌</div>
 <div id="string"></div>
 <div id="handle">👇</div>
-<p class="hint">String ni kinda drag chey</p>
+<p class="hint">Circle ni kinda drag chey</p>
 <button id="openBtn" onclick="openLetter()">Letter Open Chey 💌</button>
 </div>
 
@@ -45,4 +45,62 @@ h1{color:#ffd700;margin-top:24px;font-size:28px;text-shadow:0 2px 8px #000}
 <p>Na life lo naku dorikina best thing nuvu, naku chala estam iena person nv bangaru.</p>
 <p>I'm sorry for what i did, i promised you nka apudu cheyanu ani.</p>
 <p>I'm sorry for hurting you, nenu realise avaledu nv entha badhapaduthunav ani.</p>
-<p>Ee year nunchi manam happy ga v
+<p>Ee year nunchi manam happy ga vuntam ani nenu chepthuna, nannu nammu kannalu.</p>
+<p>I will not promise godavalu ravu ani, but enii vachina nenu nethone vunta, and i promise you ninu baga chuskunta bujjikannalu.</p>
+<p>Ur my everything nana, ur my peace.</p>
+<p>I love uuuuuuuuuu so much 😘</p>
+<p style="text-align:center;color:#d6336c;font-weight:bold;font-size:18px;margin:14px 0 8px">Mukku medha gudutha 👃😘</p>
+<button id="closeBtn" onclick="showBubu()">Close Letter 💌</button>
+</div>
+
+<div id="stage2">
+<div class="bubu-box">
+<video id="bubu" muted loop playsinline controls preload="auto" src="./VID_20261231_215459_616.mp4"></video>
+</div>
+<div class="beat">❤️</div>
+<p class="pop">Happy New Year Bujjikannalu.<br>I love you kannalu.</p>
+</div>
+</div>
+
+<script>
+let hy=0,drag=false;
+let handle=document.getElementById("handle");
+let str=document.getElementById("string");
+function startDrag(e){drag=true;hy=e.clientY;e.preventDefault();}
+function moveDrag(e){
+if(!drag)return;
+e.preventDefault();
+let dy=e.clientY-hy;
+if(dy>0)str.style.height=(110+dy)+"px";
+if(dy>50){drag=false;openLetter();}
+}
+function endDrag(e){
+if(!drag)return;
+drag=false;
+str.style.height="190px";
+setTimeout(openLetter,250);
+}
+handle.addEventListener("pointerdown",startDrag);
+str.addEventListener("pointerdown",startDrag);
+document.addEventListener("pointermove",moveDrag,{passive:false});
+document.addEventListener("pointerup",endDrag);
+handle.addEventListener("touchstart",startDrag,{passive:false});
+str.addEventListener("touchstart",startDrag,{passive:false});
+document.addEventListener("touchmove",moveDrag,{passive:false});
+document.addEventListener("touchend",endDrag);
+function openLetter(){
+document.getElementById("cover").style.display="none";
+document.getElementById("letter").style.display="block";
+}
+function showBubu(){
+document.getElementById("letter").style.display="none";
+let s=document.getElementById("stage2");
+s.style.display="block";
+setTimeout(()=>s.classList.add("go"),50);
+let v=document.getElementById("bubu");
+v.currentTime=0;
+v.play();
+}
+</script>
+</body>
+</html>
