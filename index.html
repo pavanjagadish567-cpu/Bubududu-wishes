@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#161232;color:#fff;text-align:center;font-family:sans-serif;overflow-x:hidden}
+h1{color:#ffd700;margin-top:36px}
+#string{width:5px;height:170px;background:#ff8fab;margin:6px auto 0;border-radius:5px}
+#handle{width:78px;height:78px;border-radius:50%;background:#ff5d8f;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:grab;touch-action:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.env{font-size:90px;margin-top:14px}
+.hint{color:#ffb3c6;font-size:16px}
+#letter{display:none;max-width:88%;margin:18px auto;background:#fff8ec;color:#4a2c2a;border-radius:18px;padding:22px 18px 16px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#letter p{font-size:17px;line-height:1.55;margin:10px 0}
+#closeBtn{background:#ff5d8f;color:#fff;border:0;border-radius:20px;padding:12px 22px;font-size:17px;margin-top:10px}
+#stage2{display:none;position:relative;height:330px;margin-top:10px}
+.bubu,.dudu{font-size:92px;position:absolute;top:110px}
+.bubu{left:-110px}
+.dudu{right:-110px}
+.go .bubu{animation:go1 2s forwards}
+.go .dudu{animation:go2 2s forwards}
+@keyframes go1{to{left:36%}}
+@keyframes go2{to{right:36%}}
+.heart{font-size:34px;opacity:0}
+.go .heart{animation:showh .6s 2s forwards}
+@keyframes showh{to{opacity:1}}
+.pop{font-size:30px;color:#ff8fab;font-weight:bold;opacity:0;margin-top:6px}
+.go .pop{animation:showh .6s 2.6s forwards}
+.fire{position:fixed;top:-20px;font-size:24px;animation:fall 2.2s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="cover">
+<h1>For You 💌</h1>
+<div class="env">💌</div>
+<div id="string"></div>
+<div id="handle">👇</div>
+<p class="hint">String ni kinda drag chey</p>
+</div>
+
+<div id="letter">
+<p>Hi bangaruuuuu 😘</p>
+<p>Na life lo naku dorikina best thing nuvu, naku chala estam iena person nv bangaru.</p>
+<p>I'm sorry for what i did, i promised you nka apudu cheyanu ani.</p>
+<p>I'm sorry for hurting you, nenu realise avaledu nv entha badhapaduthunav ani.</p>
+<p>Ee year nunchi manam happy ga vuntam ani nenu chepthuna, nannu nammu kannalu.</p>
+<p>I will not promise godavalu ravu ani, but enii vachina nenu nethone vunta, and i promise you ninu baga chuskunta bujjikannalu.</p>
+<p>Ur my everything nana, ur my peace.</p>
+<p>I love uuuuuuuuuu so much 😘</p>
+<button id="closeBtn">Close Letter 💌</button>
+</div>
+
+<div id="stage2">
+<div class="bubu">🐻</div>
+<div class="dudu">🐻‍❄️</div>
+<div class="heart">❤️</div>
+<p class="pop">Happy New Year My Bujjikannalu 🎆</p>
+</div>
+
+<script>
+let hy=0,drag=false;
+let handle=document.getElementById("handle");
+let str=document.getElementById("string");
+handle.addEventListener("pointerdown",e=>{drag=true;hy=e.clientY;handle.setPointerCapture(e.pointerId)});
+handle.addEventListener("pointermove",e=>{
+if(!drag)return;
+let dy=e.clientY-hy;
+if(dy>0)str.style.height=(170+dy)+"px";
+if(dy>75)openLetter();
+});
+handle.addEventListener("pointerup",e=>{
+if(!drag)return;drag=false;
+let dy=e.clientY-hy;
+if(dy<=75){str.style.height="250px";setTimeout(openLetter,250)}
+});
+function openLetter(){
+document.getElementById("cover").style.display="none";
+document.getElementById("letter").style.display="block";
+}
+document.getElementById("closeBtn").onclick=function(){
+document.getElementById("letter").style.display="none";
+let s=document.getElementById("stage2");
+s.style.display="block";
+setTimeout(()=>s.classList.add("go"),50);
+crackers();
+};
+function crackers(){
+for(let i=0;i<36;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.innerText=["🎆","✨","🎇","💖"][i%4];
+f.style.left=Math.random()*100+"vw";
+f.style.animationDelay=(Math.random()*1.5)+"s";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),4200);
+}
+}
+</script>
+</body>
+</html>
