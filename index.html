@@ -4,29 +4,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{margin:0;background:#161232;color:#fff;text-align:center;font-family:sans-serif;overflow-x:hidden}
-h1{color:#ffd700;margin-top:36px}
-#string{width:5px;height:170px;background:#ff8fab;margin:6px auto 0;border-radius:5px}
-#handle{width:78px;height:78px;border-radius:50%;background:#ff5d8f;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:grab;touch-action:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.env{font-size:90px;margin-top:14px}
-.hint{color:#ffb3c6;font-size:16px}
-#letter{display:none;max-width:88%;margin:18px auto;background:#fff8ec;color:#4a2c2a;border-radius:18px;padding:22px 18px 16px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1{color:#ffd700;margin-top:24px;font-size:28px}
+.env{font-size:80px}
+#string{width:5px;height:110px;background:#ff8fab;margin:4px auto 0;border-radius:5px}
+#handle{width:72px;height:72px;border-radius:50%;background:#ff5d8f;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto;touch-action:none}
+.hint{color:#ffb3c6}
+#openBtn{background:#ffd700;border:0;border-radius:20px;padding:12px 20px;font-size:17px}
+#letter{display:none;max-width:88%;margin:16px auto;background:#fff8ec;color:#4a2c2a;border-radius:18px;padding:20px 16px;text-align:left}
 #letter p{font-size:17px;line-height:1.55;margin:10px 0}
-#closeBtn{background:#ff5d8f;color:#fff;border:0;border-radius:20px;padding:12px 22px;font-size:17px;margin-top:10px}
-#stage2{display:none;position:relative;height:330px;margin-top:10px}
-.bubu,.dudu{font-size:92px;position:absolute;top:110px}
-.bubu{left:-110px}
-.dudu{right:-110px}
-.go .bubu{animation:go1 2s forwards}
-.go .dudu{animation:go2 2s forwards}
-@keyframes go1{to{left:36%}}
-@keyframes go2{to{right:36%}}
-.heart{font-size:34px;opacity:0}
-.go .heart{animation:showh .6s 2s forwards}
-@keyframes showh{to{opacity:1}}
-.pop{font-size:30px;color:#ff8fab;font-weight:bold;opacity:0;margin-top:6px}
-.go .pop{animation:showh .6s 2.6s forwards}
-.fire{position:fixed;top:-20px;font-size:24px;animation:fall 2.2s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(105vh);opacity:0}}
+#closeBtn{background:#ff5d8f;color:#fff;border:0;border-radius:20px;padding:12px 22px;font-size:17px}
+
+#stage2{display:none;position:relative;height:380px;overflow:hidden;margin-top:10px}
+.floor{position:absolute;bottom:44px;left:0;width:100%;height:6px;background:#ffd700;border-radius:5px}
+.char{position:absolute;bottom:48px;width:120px;height:210px;z-index:2}
+.bubu{left:-130px}
+.dudu{right:-130px}
+.go .bubu{animation:go1 2.2s ease-out forwards}
+.go .dudu{animation:go2 2.2s ease-out forwards}
+@keyframes go1{to{left:30%}}
+@keyframes go2{to{right:30%}}
+.bob{animation:bob .28s infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.hugged .bob{animation:none}
+.head{width:96px;height:90px;border-radius:50%;margin:0 auto;position:relative;z-index:3}
+.ear{width:28px;height:28px;border-radius:50%;position:absolute;top:-8px}
+.ear.l{left:2px}.ear.r{right:2px}
+.eye{width:10px;height:12px;background:#222;border-radius:50%;position:absolute;top:38px}
+.eye.l{left:28px}.eye.r{right:28px}
+.mouth{position:absolute;top:54px;left:50%;transform:translateX(-50%);font-size:15px}
+.cheek{width:18px;height:14px;border-radius:50%;position:absolute;top:52px}
+.cheek.l{left:10px}.cheek.r{right:10px}
+.bow{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:20px;z-index:5}
+.body{width:82px;height:92px;border-radius:42px;margin:-4px auto 0;position:relative;z-index:2}
+.arm{width:26px;height:46px;border-radius:20px;position:absolute;top:12px;animation:swing .28s infinite alternate}
+.arm.l{left:-13px;transform-origin:top right}
+.arm.r{right:-13px;transform-origin:top left}
+@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.hugged .arm{animation:none}
+.hugged .arm.l{transform:rotate(45deg)}
+.hugged .arm.r{transform:rotate(-45deg)}
+.leg{width:27px;height:38px;border-radius:16px;position:absolute;bottom:-20px;animation:runleg .28s infinite alternate}
+.leg.l{left:13px}
+.leg.r{right:13px;animation-delay:.14s}
+@keyframes runleg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.hugged .leg{animation:none;transform:none}
+
+.bubu .head,.bubu .body{background:#fff3d6;border:2px solid #e8d5b5}
+.bubu .ear{background:#6b3f22}
+.bubu .cheek{background:#ffb6c1}
+.bubu .arm,.bubu .leg{background:#fff3d6;border:2px solid #e8d5b5}
+.dudu .head,.dudu .body{background:#c47b3a;border:2px solid #9c5f27}
+.dudu .ear{background:#8a5426}
+.dudu .cheek{background:#ffd93d}
+.dudu .arm,.dudu .leg{background:#c47b3a;border:2px solid #9c5f27}
+
+.heart{font-size:42px;position:absolute;top:6px;left:46%;opacity:0;transform:scale(0);z-index:5}
+.hugged .heart{animation:popheart .5s forwards}
+@keyframes popheart{to{opacity:1;transform:scale(1.3)}}
+.pop{font-size:30px;color:#ffd700;font-weight:bold;position:absolute;bottom:2px;left:0;width:100%;opacity:0;transform:scale(0);margin:0;z-index:5}
+.hugged .pop{animation:poptext .6s forwards}
+@keyframes poptext{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+
+.fire{position:fixed;font-size:36px;pointer-events:none;z-index:9;animation:blast 1.3s forwards}
+@keyframes blast{0%{transform:scale(0);opacity:1}50%{transform:scale(1.5);opacity:1}100%{transform:scale(2);opacity:0}}
 </style>
 </head>
 <body>
@@ -37,6 +77,7 @@ h1{color:#ffd700;margin-top:36px}
 <div id="string"></div>
 <div id="handle">👇</div>
 <p class="hint">String ni kinda drag chey</p>
+<button id="openBtn" onclick="openLetter()">Letter Open Chey 💌</button>
 </div>
 
 <div id="letter">
@@ -52,13 +93,38 @@ h1{color:#ffd700;margin-top:36px}
 </div>
 
 <div id="stage2">
-<div class="bubu">🐻</div>
-<div class="dudu">🐻‍❄️</div>
+<div class="floor"></div>
+
+<div class="char bubu"><div class="bob">
+<div class="head"><div class="ear l"></div><div class="ear r"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth">👅</div><div class="cheek l"></div><div class="cheek r"></div></div>
+<div class="bow">🎀</div>
+<div class="body"><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+</div></div>
+
+<div class="char dudu"><div class="bob">
+<div class="head"><div class="ear l"></div><div class="ear r"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth">👅</div><div class="cheek l"></div><div class="cheek r"></div></div>
+<div class="body"><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+</div></div>
+
 <div class="heart">❤️</div>
 <p class="pop">Happy New Year My Bujjikannalu 🎆</p>
 </div>
 
 <script>
+function blast(n){
+for(let i=0;i<n;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.innerText=["🎆","✨","🎇","💥","🎉"][Math.floor(Math.random()*5)];
+f.style.left=(5+Math.random()*90)+"vw";
+f.style.top=(5+Math.random()*55)+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1400);
+}
+}
+blast(8);
+setInterval(()=>blast(2),550);
+
 let hy=0,drag=false;
 let handle=document.getElementById("handle");
 let str=document.getElementById("string");
@@ -66,13 +132,12 @@ handle.addEventListener("pointerdown",e=>{drag=true;hy=e.clientY;handle.setPoint
 handle.addEventListener("pointermove",e=>{
 if(!drag)return;
 let dy=e.clientY-hy;
-if(dy>0)str.style.height=(170+dy)+"px";
-if(dy>75)openLetter();
+if(dy>0)str.style.height=(110+dy)+"px";
+if(dy>60)openLetter();
 });
 handle.addEventListener("pointerup",e=>{
 if(!drag)return;drag=false;
-let dy=e.clientY-hy;
-if(dy<=75){str.style.height="250px";setTimeout(openLetter,250)}
+if(e.clientY-hy<=60){str.style.height="190px";setTimeout(openLetter,250)}
 });
 function openLetter(){
 document.getElementById("cover").style.display="none";
@@ -83,19 +148,8 @@ document.getElementById("letter").style.display="none";
 let s=document.getElementById("stage2");
 s.style.display="block";
 setTimeout(()=>s.classList.add("go"),50);
-crackers();
+setTimeout(()=>{s.classList.add("hugged");blast(16)},2300);
 };
-function crackers(){
-for(let i=0;i<36;i++){
-let f=document.createElement("div");
-f.className="fire";
-f.innerText=["🎆","✨","🎇","💖"][i%4];
-f.style.left=Math.random()*100+"vw";
-f.style.animationDelay=(Math.random()*1.5)+"s";
-document.body.appendChild(f);
-setTimeout(()=>f.remove(),4200);
-}
-}
 </script>
 </body>
 </html>
