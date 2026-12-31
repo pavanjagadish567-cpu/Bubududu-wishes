@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#161232;color:#fff;text-align:center;font-family:sans-serif;overflow-x:hidden}
 #bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -15,17 +16,19 @@ h1{color:#ffd700;margin-top:24px;font-size:28px;text-shadow:0 2px 8px #000}
 #letter{display:none;max-width:88%;margin:16px auto;background:#fff8ec;color:#4a2c2a;border-radius:18px;padding:20px 16px;text-align:left}
 #letter p{font-size:17px;line-height:1.55;margin:10px 0}
 #closeBtn{background:#ff5d8f;color:#fff;border:0;border-radius:20px;padding:12px 22px;font-size:17px}
-#stage2{display:none;margin-top:14px}
-.bubu-box{width:280px;max-width:85vw;margin:10px auto;border-radius:22px;overflow:hidden;border:3px solid #ffd700;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#stage2{display:none;margin-top:14px;padding-bottom:40px}
+.bubu-box{width:280px;max-width:85vw;margin:10px auto 18px;border-radius:22px;overflow:hidden;border:3px solid #ffd700;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 .bubu-box video{width:100%;display:block}
-.pop{font-size:28px;line-height:1.3;color:#ffd700;font-weight:bold;margin:12px 0;text-shadow:0 2px 10px #000;opacity:0;transform:scale(0)}
+.beat{font-size:72px;line-height:1;display:inline-block;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}40%{transform:scale(1)}55%{transform:scale(1.22)}75%{transform:scale(1)}}
+.pop{font-family:'Pacifico',cursive;font-size:29px;line-height:1.5;color:#fff;background:rgba(0,0,0,.68);display:inline-block;padding:16px 26px;border-radius:20px;border:2px solid #ffd700;text-shadow:0 2px 6px #000;opacity:0;transform:scale(0)}
 .go .pop{animation:poptext .6s .4s forwards}
-@keyframes poptext{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes poptext{0%{opacity:0;transform:scale(0)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
 
-<video id="bgv" autoplay muted loop playsinline src="VID_20261231_215022_394.mp4"></video>
+<video id="bgv" autoplay muted loop playsinline src="./VID_20261231_215022_394.mp4"></video>
 
 <div class="wrap">
 <div id="cover">
@@ -45,43 +48,4 @@ h1{color:#ffd700;margin-top:24px;font-size:28px;text-shadow:0 2px 8px #000}
 <p>Ee year nunchi manam happy ga vuntam ani nenu chepthuna, nannu nammu kannalu.</p>
 <p>I will not promise godavalu ravu ani, but enii vachina nenu nethone vunta, and i promise you ninu baga chuskunta bujjikannalu.</p>
 <p>Ur my everything nana, ur my peace.</p>
-<p>I love uuuuuuuuuu so much 😘</p>
-<p style="text-align:center;color:#d6336c;font-weight:bold;font-size:18px">Mukku medha gudutha 👃😘</p>
-</div>
-
-<div id="stage2">
-<div class="bubu-box">
-<video autoplay muted loop playsinline src="VID_20261231_215459_616.mp4"></video>
-</div>
-<p class="pop">Happy New Year<br>My Bujjikannalu</p>
-</div>
-</div>
-
-<script>
-let hy=0,drag=false;
-let handle=document.getElementById("handle");
-let str=document.getElementById("string");
-handle.addEventListener("pointerdown",e=>{drag=true;hy=e.clientY;handle.setPointerCapture(e.pointerId)});
-handle.addEventListener("pointermove",e=>{
-if(!drag)return;
-let dy=e.clientY-hy;
-if(dy>0)str.style.height=(110+dy)+"px";
-if(dy>60)openLetter();
-});
-handle.addEventListener("pointerup",e=>{
-if(!drag)return;drag=false;
-if(e.clientY-hy<=60){str.style.height="190px";setTimeout(openLetter,250)}
-});
-function openLetter(){
-document.getElementById("cover").style.display="none";
-document.getElementById("letter").style.display="block";
-}
-document.getElementById("closeBtn").onclick=function(){
-document.getElementById("letter").style.display="none";
-let s=document.getElementById("stage2");
-s.style.display="block";
-setTimeout(()=>s.classList.add("go"),50);
-};
-</script>
-</body>
-</html>
+<p>I love uuuuu
